@@ -12,6 +12,7 @@ import { paySol, payUsdc } from "@/lib/solana-pay";
 import { connectPhantom } from "@/lib/phantom";
 import { purse } from "@/lib/solana-native";
 import { useWalletCtx as useWallet } from "@/lib/wallet-context";
+import { SolanaFundingQuotes } from "./solana-funding-quotes";
 
 const PK = "senda.moonpay.pk";
 
@@ -337,6 +338,11 @@ export function FundRails() {
           <button type="button" onClick={robinhood} className="mt-2 min-h-10 rounded-full bg-white px-3 text-xs font-semibold text-black">Open Robinhood</button>
         </article>
       </div>
+      <SolanaFundingQuotes
+        enabled={import.meta.env.VITE_SENDA_BITPONT_QUOTES === "true" && !busy}
+        selected={chosen}
+        linked={phantom?.address}
+      />
       <div className="mt-4 flex flex-wrap gap-2 text-xs">
         <Link to="/payments/usdc" className="rounded-full bg-white/10 px-3 py-2 font-semibold">Cash out USDC</Link>
         <Link to="/agents" className="rounded-full bg-white/10 px-3 py-2 font-semibold">The agent trades from a funded wallet</Link>
