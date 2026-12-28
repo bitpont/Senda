@@ -25,10 +25,13 @@ test("only fixed external quotes, with fee and destination checks before leaving
   assert.match(html, /<details[ >]/);
   assert.match(html, /Bitpont may earn/);
   assert.match(html, /receiving wallet/);
+  assert.match(html, /Bridge Polygon USDC to Solana USDC/);
+  assert.match(html, /SOL for fees/);
   assert.ok(!html.includes(address));
   assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), [
     "https://www.bitpont.com/swap/sol/usdc/#swap-workspace",
+    "https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/#bridgeTicket",
     "https://www.bitpont.com/bridge/polygon/usdc/solana/sol/#bridgeTicket",
   ]);
-  assert.equal(html.match(/target="_blank" rel="noopener noreferrer"/g)?.length, 2);
+  assert.equal(html.match(/target="_blank" rel="noopener noreferrer"/g)?.length, 3);
 });

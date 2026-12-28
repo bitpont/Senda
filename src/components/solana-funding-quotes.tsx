@@ -11,13 +11,15 @@ export function SolanaFundingQuotes({ enabled, selected, linked }: Props) {
       <p className="mt-2 text-xs text-muted">
         Bitpont opens in a new tab. Senda shares no address or amount. Check the receiving wallet on
         Solana mainnet, the minimum you’ll receive and all fees before signing there. Bitpont may earn
-        a fee. Keep SOL for network fees or POL if bridging from Polygon.
+        a fee. Keep POL for a bridge from Polygon and SOL for payments on Solana.
       </p>
       <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
         <a className="rounded-full bg-white/10 px-3 py-3" target="_blank" rel="noopener noreferrer"
           href="https://www.bitpont.com/swap/sol/usdc/#swap-workspace">Swap SOL for USDC on Solana ↗</a>
         <a className="rounded-full bg-white/10 px-3 py-3" target="_blank" rel="noopener noreferrer"
-          href="https://www.bitpont.com/bridge/polygon/usdc/solana/sol/#bridgeTicket">Bridge Polygon USDC to SOL ↗</a>
+          href="https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/#bridgeTicket">Bridge Polygon USDC to Solana USDC ↗</a>
+        <a className="rounded-full bg-white/10 px-3 py-3" target="_blank" rel="noopener noreferrer"
+          href="https://www.bitpont.com/bridge/polygon/usdc/solana/sol/#bridgeTicket">Bridge Polygon USDC to SOL for fees ↗</a>
       </div>
     </details>
   );
